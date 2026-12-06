@@ -1,0 +1,29 @@
+Your Gotify server has been deployed.
+
+To access the web interface within the cluster, use the following service endpoint:
+  Web/API: {{ include "gotify.fullname" . }}-svc:{{ .Values.service.ports.web }}
+
+{{- if .Values.ingress.enabled }}
+Ingress is enabled for host {{ .Values.ingress.host }}.
+{{- end }}
+
+--------------------------------------------------------------------------------
+FIRST-START CREDENTIALS
+--------------------------------------------------------------------------------
+
+Gotify is configured via GOTIFY_* environment variables (no config file). The
+built-in default account is created on first start from:
+  GOTIFY_DEFAULTUSER_NAME  (default: admin)
+  GOTIFY_DEFAULTUSER_PASS  (default: admin)
+
+Set these in .Values.service.env (see values.yaml) before the first start to
+avoid the insecure default admin/admin. After the database is initialized
+(/config/gotify.db), changing GOTIFY_DEFAULTUSER_PASS no longer has any effect.
+
+The database and all data live under /config (the config PersistentVolumeClaim),
+so that path must stay on a persistent volume.
+
+Verify
+    kubectl logs -n {{ .Release.Namespace }} -l app.kubernetes.io/component=gotify -f
+
+  You should see: "Gotify v3.x" followed by "Started Gotify successfully".

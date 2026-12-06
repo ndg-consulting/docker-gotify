@@ -1,0 +1,11 @@
+apiVersion: v2
+name: gotify
+description: A Helm chart for Gotify
+type: application
+version: 0.1.0
+# This is the version of the application being deployed.
+# It is a good practice to keep this in sync with the image tag.
+appVersion: "3.1.1"
+maintainers:
+  - name: digrouz
+    email: digrouz+github@proton.me

@@ -1,0 +1,95 @@
+## @section Kubernetes settings
+##
+image:
+  ## @param image.registry gotify image registry
+  ##
+  registry: docker.io
+  ## @param image.repository gotify image repository
+  ##
+  repository: ndgconsulting/gotify
+  ## @param image.tag gotify image tag
+  ## Ref: https://hub.docker.com/r/digrouz/gotify/tags
+  ##
+  tag: "latest"
+  ## @param image.pullPolicy gotify image pull policy
+  ## ref: https://kubernetes.io/docs/user-guide/images/#pre-pulling-images
+  ##
+  pullPolicy: Always
+## @param nameOverride String to override the release name.
+##
+nameOverride: ""
+## @param fullnameOverride String to override the application name.
+##
+fullnameOverride: ""
+## @section Service Configuration
+##
+service:
+  ## @param service.uid user id running gotify
+  ##
+  uid: 12345
+  ## @param service.gid group id running gotify
+  ##
+  gid: 12345
+  ## @param service.autoupgrade apply OS updates inside container at startup
+  ##
+  autoupgrade: 0
+  ## @param service.tz Time Zone
+  ##
+  tz: Europe/Brussels
+  ## @param service.type Kubernetes service type
+  ##
+  type: ClusterIP
+  ports:
+    ## @param service.ports.web gotify web/API port
+    ##
+    web: 80
+  ## Extra GOTIFY_* environment variables passed to the container.
+  ## Ref: https://gotify.net/docs/server/configuration
+  ## Example:
+  ##   GOTIFY_SERVER_PORT: "80"
+  ##   GOTIFY_DEFAULTUSER_NAME: "admin"
+  ##   GOTIFY_DEFAULTUSER_PASS: "your-password"
+  ##
+  env: {}
+## @section Storage persistence Configuration
+##
+persistence:
+  config:
+    ## @param persistence.config.enabled Enable persistence for gotify config
+    ## If enabled, the config will be stored in a persistent volume
+    ## If disabled, the config will be stored in a temporary volume
+    enabled: true
+    ## @param persistence.config.storageClass Storage class for gotify config
+    ## If not set, the default storage class will be used
+    storageClass: default
+    ## @param persistence.config.existingClaim Existing persistent volume claim for gotify config
+    ## If set, the config will be stored in the existing persistent volume claim
+    existingClaim: ""
+    ## @param persistence.config.accessMode Access mode for gotify config
+    ## If not set, the default access mode will be used
+    accessMode: ReadWriteOnce
+    ## @param persistence.config.size Size of the persistent volume for gotify config
+    ## If not set, the default size will be used
+    size: 1Gi
+    ## @param persistence.config.mountPath Mount path for gotify config
+    ##
+    mountPath: /config
+## @section Ingress Configuration
+##
+ingress:
+  ## @param ingress.enabled Enable ingress for the application.
+  ##
+  enabled: true
+  ## @param ingress.ingressClassName Ingress class name for the application.
+  ##
+  ingressClassName: traefik
+  ## @param ingress.annotations Annotations for the application ingress.
+  ##
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  ## @param ingress.host Host for the application ingress.
+  ##
+  host: ""
+  ## @param ingress.tls Enable TLS for the application ingress.
+  ##
+  tls: true

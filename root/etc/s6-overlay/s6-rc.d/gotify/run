@@ -1,0 +1,6 @@
+#!/command/with-contenv sh
+
+
+cd /config
+
+exec s6-setuidgid appuser /opt/gotify/gotify serve
