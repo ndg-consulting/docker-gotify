@@ -39,6 +39,18 @@ service:
   ## @param service.type Kubernetes service type
   ##
   type: ClusterIP
+  ## @param service.strategy Deployment update strategy. Recreate is the default and the
+  ## recommended value: the SQLite database lives on the ReadWriteOnce /config volume, so
+  ## it guarantees the old pod is fully stopped and the volume detached before the new pod
+  ## starts — two pods never share the database file. Use RollingUpdate only if you switch
+  ## to a network database (MySQL/Postgres via GOTIFY_DATABASE_*).
+  ##
+  strategy: Recreate
+  ## @param service.terminationGracePeriodSeconds Seconds k8s gives the container to shut
+  ## down cleanly (SIGTERM) before SIGKILL. Gotify performs a ~5s graceful shutdown on
+  ## SIGTERM and then closes the database; keep this comfortably above that.
+  ##
+  terminationGracePeriodSeconds: 30
   ports:
     ## @param service.ports.web gotify web/API port
     ##

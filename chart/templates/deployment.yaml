@@ -8,6 +8,8 @@ metadata:
     app.kubernetes.io/component: gotify
 spec:
   replicas: 1
+  strategy:
+    type: {{ .Values.service.strategy }}
   selector:
     matchLabels:
       app.kubernetes.io/component: gotify
@@ -16,6 +18,7 @@ spec:
       labels:
         app.kubernetes.io/component: gotify
     spec:
+      terminationGracePeriodSeconds: {{ .Values.service.terminationGracePeriodSeconds }}
       containers:
         - name: gotify
           image: {{ .Values.image.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}
