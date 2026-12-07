@@ -43,6 +43,30 @@ service:
     ## @param service.ports.web gotify web/API port
     ##
     web: 80
+  ## @section Health check Configuration
+  ##
+  healthcheck:
+    ## @param service.healthcheck.enabled Enable liveness/readiness probes on the /health endpoint
+    ##
+    enabled: true
+    ## @param service.healthcheck.path HTTP path used for the probes
+    ##
+    path: /health
+    ## @param service.healthcheck.initialDelaySeconds Seconds to wait after the container starts before the first probe
+    ##
+    initialDelaySeconds: 5
+    ## @param service.healthcheck.periodSeconds How often (in seconds) to perform the probe
+    ##
+    periodSeconds: 10
+    ## @param service.healthcheck.timeoutSeconds Seconds after which the probe times out
+    ##
+    timeoutSeconds: 3
+    ## @param service.healthcheck.failureThreshold Consecutive failures needed to consider the probe failed
+    ##
+    failureThreshold: 3
+    ## @param service.healthcheck.successThreshold Consecutive successes needed to consider the probe successful
+    ##
+    successThreshold: 1
   ## Extra GOTIFY_* environment variables passed to the container.
   ## Ref: https://gotify.net/docs/server/configuration
   ## Example:

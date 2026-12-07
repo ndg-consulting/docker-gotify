@@ -40,6 +40,26 @@ spec:
             - name: {{ $key }}
               value: {{ $value | quote }}
             {{- end }}
+          {{- if .Values.service.healthcheck.enabled }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.service.healthcheck.path }}
+              port: {{ .Values.service.ports.web }}
+            initialDelaySeconds: {{ .Values.service.healthcheck.initialDelaySeconds }}
+            periodSeconds: {{ .Values.service.healthcheck.periodSeconds }}
+            timeoutSeconds: {{ .Values.service.healthcheck.timeoutSeconds }}
+            failureThreshold: {{ .Values.service.healthcheck.failureThreshold }}
+            successThreshold: {{ .Values.service.healthcheck.successThreshold }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.service.healthcheck.path }}
+              port: {{ .Values.service.ports.web }}
+            initialDelaySeconds: {{ .Values.service.healthcheck.initialDelaySeconds }}
+            periodSeconds: {{ .Values.service.healthcheck.periodSeconds }}
+            timeoutSeconds: {{ .Values.service.healthcheck.timeoutSeconds }}
+            failureThreshold: {{ .Values.service.healthcheck.failureThreshold }}
+            successThreshold: {{ .Values.service.healthcheck.successThreshold }}
+          {{- end }}
       volumes:
         - name: gotify-config
           {{- if .Values.persistence.config.enabled }}
